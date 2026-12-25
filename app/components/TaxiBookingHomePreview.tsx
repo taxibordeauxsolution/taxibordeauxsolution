@@ -1023,6 +1023,13 @@ const TaxiBookingHomePreview = () => {
 
       if (typeof window !== 'undefined' && (window as any).gtag) {
         (window as any).gtag('event', 'funnel_step', { event_category: 'funnel', step: 'confirmed', price: tripData.price, from: tripData.from?.split(',')[0], to: tripData.to?.split(',')[0] })
+        // Conversion Google Ads « Formulaire de resa » — une seule par réservation (aller-retour compris)
+        ;(window as any).gtag('event', 'conversion', {
+          send_to: 'AW-16903067402/0liaCJ7rw50cEIqugfw-',
+          value: 1.0,
+          currency: 'EUR',
+          transaction_id: reservationId,
+        })
       }
       
       // Solution robuste pour le scroll après confirmation (fix problème navigateurs Chrome/Chromium)
